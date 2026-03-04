@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minha vida... Sarah Julia 💙</title>
+  <style>
+    :root{
+      --bg1:#040816;
+      --bg2:#071a3a;
+      --card: rgba(8, 16, 34, .90);
+      --stroke: rgba(120,170,255,.28);
+      --text:#eaf2ff;
+      --muted: rgba(234,242,255,.75);
+      --blue1:#86c3ff;
+      --blue2:#2e7bff;
+      --blue3:#1b47ff;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 26px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+      color: var(--text);
+      overflow-x:hidden;
+      background:
+        radial-gradient(1200px 800px at 20% 15%, rgba(46,123,255,.28), transparent 60%),
+        radial-gradient(900px 700px at 85% 20%, rgba(134,195,255,.22), transparent 55%),
+        radial-gradient(900px 900px at 70% 90%, rgba(27,71,255,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+    }
+    .heart{
+      position:absolute;
+      top:-12vh;
+      opacity:.9;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,.35));
+      animation: fall linear forwards;
+      will-change: transform, opacity;
+      user-select:none;
+    }
+    @keyframes fall{
+      0% { transform: translate3d(0,-10vh,0) rotate(0deg) scale(1); opacity:0; }
+      10%{ opacity:.95; }
+      100%{ transform: translate3d(var(--drift),110vh,0) rotate(var(--rot)) scale(var(--sc)); opacity:0; }
+    }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      width: min(980px, 94vw);
+      margin: 18px auto 32px;
+      padding: 10px;
+      display:flex;
+      justify-content:center;
+    }
+    .panel{
+      width:100%;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow:hidden;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(125,183,255,.14);
+      background: rgba(0,0,0,.12);
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius: 999px;
+      background: rgba(12,24,54,.55);
+      border: 1px solid rgba(120,170,255,.22);
+      box-shadow: 0 12px 30px rgba(0,0,0,.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 13px;
+      color: rgba(234,242,255,.9);
+    }
+    .badge .dot{
+      width:9px; height:9px; border-radius:50%;
+      background: linear-gradient(180deg, var(--blue1), var(--blue2));
+      box-shadow: 0 0 0 6px rgba(125,183,255,.12);
+    }
+    .hint{
+      color: rgba(234,242,255,.72);
+      font-size: 13px;
+      text-align:right;
+    }
+
+    .content{
+      padding: 16px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap: 14px;
+    }
+    h1{
+      margin: 0;
+      text-align:center;
+      font-size: clamp(26px, 5.2vw, 44px);
+      letter-spacing: -0.02em;
+      line-height:1.1;
+    }
+    .subtitle{
+      margin:0;
+      text-align:center;
+      max-width: 58ch;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .card{
+      width: min(880px, 100%);
+      border-radius: 22px;
+      background: rgba(12, 24, 54, .55);
+      border: 1px solid rgba(125,183,255,.2);
+      box-shadow: 0 18px 40px rgba(0,0,0,.25);
+      overflow:hidden;
+    }
+    .pad{ padding:16px; }
+
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+
+    .pill{
+      padding:10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(125,183,255,.18);
+      color: rgba(234,242,255,.85);
+      font-size: 13px;
+    }
+
+    .btn{
+      border:0;
+      cursor:pointer;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 900;
+      color: #071021;
+      background: linear-gradient(180deg, var(--blue1), var(--blue2));
+      box-shadow: 0 16px 30px rgba(46,123,255,.25);
+      transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); filter: brightness(1.06); }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn.ghost{
+      color: rgba(234,242,255,.92);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(125,183,255,.22);
+      box-shadow:none;
+    }
+    .btn:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+      transform:none;
+      filter:none;
+    }
+
+    .bar{
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(125,183,255,.18);
+      overflow:hidden;
+      margin-top: 10px;
+    }
+    .bar > i{
+      display:block;
+      height:100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue1), var(--blue2), var(--blue3));
+      border-radius: 999px;
+      transition: width .35s ease;
+    }
+
+    .screen{ display:none; }
+    .screen.active{ display:block; animation: pop .45s ease both; }
+    @keyframes pop{
+      from{ opacity:0; transform: translateY(10px) scale(.985); }
+      to{ opacity:1; transform: translateY(0) scale(1); }
+    }
+
+    .slideWrap{ padding: 14px; }
+    .slideCard{
+      border-radius: 22px;
+      overflow:hidden;
+      border: 1px solid rgba(125,183,255,.18);
+      background: rgba(0,0,0,.18);
+      box-shadow: 0 18px 40px rgba(0,0,0,.25);
+      position:relative;
+    }
+    .slideViewport{
+      position:relative;
+      width:100%;
+      height: min(66vh, 520px);
+      overflow:hidden;
+      background: rgba(255,255,255,.03);
+    }
+    .glow{
+      position:absolute;
+      inset: -30%;
+      background:
+        radial-gradient(closest-side, rgba(134,195,255,.18), transparent 70%),
+        radial-gradient(closest-side, rgba(46,123,255,.16), transparent 72%);
+      filter: blur(10px);
+      opacity: .9;
+      pointer-events:none;
+      animation: breathe 4.2s ease-in-out infinite;
+    }
+    @keyframes breathe{
+      0%,100%{ transform: scale(1); opacity:.75; }
+      50%{ transform: scale(1.06); opacity:.95; }
+    }
+    .slideImg{
+      position:absolute;
+      inset:0;
+      background-position:center;
+      background-size: cover;
+      transform: translateX(0) scale(1.02);
+      opacity:1;
+      will-change: transform, opacity, filter;
+      filter: saturate(1.05) contrast(1.03);
+    }
+    .slideImg.enterR{ transform: translateX(120%) scale(1.06); filter: blur(10px) saturate(1.1); opacity:.85; }
+    .slideImg.enterL{ transform: translateX(-120%) scale(1.06); filter: blur(10px) saturate(1.1); opacity:.85; }
+    .slideImg.in{
+      transition: transform .72s cubic-bezier(.2,.95,.2,1), opacity .72s ease, filter .72s ease;
+      transform: translateX(0) scale(1.02);
+      opacity:1;
+      filter: blur(0) saturate(1.05) contrast(1.03);
+    }
+    .slideImg.outL{
+      transition: transform .72s cubic-bezier(.2,.95,.2,1), opacity .72s ease, filter .72s ease;
+      transform: translateX(-120%) scale(1.06);
+      opacity:.82;
+      filter: blur(10px) saturate(1.12);
+    }
+    .slideImg.outR{
+      transition: transform .72s cubic-bezier(.2,.95,.2,1), opacity .72s ease, filter .72s ease;
+      transform: translateX(120%) scale(1.06);
+      opacity:.82;
+      filter: blur(10px) saturate(1.12);
+    }
+
+    .caption{
+      padding: 14px 14px 16px;
+      background: linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.26));
+      border-top: 1px solid rgba(125,183,255,.14);
+    }
+    .capTitle{ font-weight: 950; font-size: 18px; margin:0; }
+    .capText{
+      margin: 6px 0 0;
+      color: rgba(234,242,255,.78);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .controls{
+      display:flex;
+      gap:12px;
+      justify-content:space-between;
+      align-items:center;
+      margin-top: 12px;
+      flex-wrap:wrap;
+    }
+
+    .arena{
+      position:relative;
+      height: 240px;
+      border-radius: 22px;
+      background: rgba(8,16,34,.4);
+      border: 1px dashed rgba(125,183,255,.22);
+      overflow:hidden;
+      padding: 16px;
+    }
+    .btnYes{ position:absolute; left: 16px; top: 16px; }
+    .btnNo{ position:absolute; right: 16px; bottom: 16px; }
+
+    .paper{
+      border-radius: 22px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(125,183,255,.18);
+      padding: 16px;
+      line-height: 1.75;
+      color: rgba(234,242,255,.92);
+      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+      white-space: pre-wrap;
+    }
+
+    .finalCard{
+      padding: 14px;
+    }
+    .videoBox{
+      border-radius: 22px;
+      overflow:hidden;
+      border: 1px solid rgba(125,183,255,.18);
+      box-shadow: 0 18px 40px rgba(0,0,0,.25);
+      background: rgba(0,0,0,.22);
+    }
+    video{
+      width:100%;
+      height: min(64vh, 520px);
+      object-fit: cover;
+      display:block;
+      background: rgba(0,0,0,.35);
+    }
+    .dateTag{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin: 12px auto 0;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(125,183,255,.22);
+      color: rgba(234,242,255,.9);
+      font-weight: 900;
+      box-shadow: 0 12px 30px rgba(0,0,0,.22);
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.62);
+      border: 1px solid rgba(125,183,255,.22);
+      color: rgba(234,242,255,.92);
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 5;
+      font-size: 14px;
+      max-width: min(620px, 92vw);
+      text-align:center;
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    @media (max-width: 520px){
+      .topbar{ flex-direction:column; align-items:stretch; }
+      .hint{ text-align:center; }
+      .btn{ width: 100%; }
+      .controls .btn{ width:auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <div class="panel">
+
+      <div class="topbar">
+        <div class="badge"><span class="dot"></span><span>Feito com amor… do jeitinho azul que você gosta 💙</span></div>
+        <div class="hint">primeiro a música… depois o resto 😌</div>
+      </div>
+
+      <div class="content">
+
+        <div class="screen active" id="s0">
+          <h1>Minha vida… <span style="color:var(--blue1)">Sarah Julia</span> 💙</h1>
+          <p class="subtitle">
+                “Amor da minha vida… isso aqui foi feito pra você.”<br/>
+          </p>
+
+          <div class="card pad">
+            <div class="row">
+              <button class="btn" id="btnPlay">Tocar música 🎵</button>
+              <button class="btn ghost" id="btnGo" disabled>Começar ➜</button>
+              <span class="pill" id="musicStatus">música: pausada</span>
+            </div>
+            <div class="bar"><i id="bar"></i></div>
+            <div style="margin-top:10px;color:rgba(234,242,255,.7);font-size:13px;line-height:1.5;text-align:center;">
+                                                  (clique em tocar musica)
+            </div>
+          </div>
+        </div>
+
+        <div class="screen" id="s1">
+          <h1>Vem comigo… <span style="color:var(--blue1)">minha vida</span> 💙</h1>
+          <p class="subtitle">Cada foto é um pedacinho do que eu sinto por você.</p>
+
+          <div class="card slideWrap">
+            <div class="slideCard">
+              <div class="slideViewport" id="vp">
+                <div class="glow"></div>
+              </div>
+              <div class="caption">
+                <p class="capTitle" id="capTitle"></p>
+                <p class="capText" id="capText"></p>
+              </div>
+            </div>
+
+            <div class="controls">
+              <button class="btn ghost" id="prev">← Voltar</button>
+              <span class="pill" id="count">1 / 5</span>
+              <button class="btn" id="next">Próxima →</button>
+            </div>
+
+            <div class="controls" style="justify-content:flex-end;">
+              <!-- ✅ agora começa DESABILITADO e só libera após clicar "Última →" -->
+              <button class="btn ghost" id="toLove" disabled>Continuar ➜</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen" id="s2">
+          <h1>Antes do textão… <span style="color:var(--blue1)">uma pergunta</span> 💙</h1>
+          <p class="subtitle">              Sarah Julia… você me ama?</p>
+
+          <div class="card pad">
+            <div class="arena" id="arena">
+              <button class="btn btnYes" id="yes">SIM 💙</button>
+              <button class="btn ghost btnNo" id="no">NÃO</button>
+            </div>
+
+            <div class="row" style="margin-top:12px;justify-content:space-between;">
+              <span class="pill">Contagem: <b id="yc">0</b>/5</span>
+              <button class="btn ghost" id="toLetter" disabled>Agora eu quero ler ➜</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen" id="s3">
+          <h1>Agora sim… <span style="color:var(--blue1)">minha vida</span> 💙</h1>
+          <p class="subtitle">Eu precisava te dizer isso do meu jeito.</p>
+
+          <div class="card pad">
+            <div class="paper" id="letter"></div>
+
+            <div style="margin-top:12px;font-weight:900;color:rgba(234,242,255,.9);text-align:center;">
+              Então vida esse é um texto completamente feito por mim, já digo que estou me esforçando mas foi feito de coração 💙
+            </div>
+
+            <div class="controls" style="justify-content:flex-end;">
+              <button class="btn" id="toFinal">Final ➜</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen" id="s4">
+          <h1>Eu te amo demais, <span style="color:var(--blue1)">Sarah Julia</span> 💙</h1>
+          <p class="subtitle">E eu nunca vou cansar de escolher você.</p>
+
+          <div class="card finalCard">
+            <div class="videoBox">
+              <video id="vid" controls playsinline preload="metadata">
+                <source src="video.mp4" type="video/mp4">
+              </video>
+            </div>
+
+            <div style="display:flex;justify-content:center;">
+              <div class="dateTag">💍 14/03/26 — o dia que eu te pedi em namoro</div>
+            </div>
+
+            <div class="controls" style="justify-content:space-between;margin-top:12px;">
+              <button class="btn ghost" id="restart">Ver tudo de novo ↺</button>
+              <button class="btn" id="endLove">Te amo 💙</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio" preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PHOTOS = [
+      { src: "foto1.jpg", title: "Minha vida… 💙", text: "Eu gosto da paz que você me dá, só por estar comigo." },
+      { src: "foto2.jpg", title: "Amor da minha vida… 💙", text: "Você é a minha escolha, do jeito mais leve e certo." },
+      { src: "foto3.jpg", title: "Sarah Julia… 💙", text: "Eu amo te admirar… e sorrir sozinho por ter você." },
+      { src: "foto4.jpg", title: "Você me ganha 💙", text: "No seu jeito, no seu olhar… em cada detalhe que é você." },
+      { src: "foto5.jpg", title: "A gente 💙", text: "Isso é só o começo… e eu quero construir tudo com você." }
+    ];
+
+    const TEXTAO = `
+O que falar de você…
+
+Desde a primeira vez que eu te vi, lá no Instagram, você me encantou. Eu já me entregaria pra você fácil — era só você querer. Mas eu imaginava que ia ser assim? Não.
+
+Nosso primeiro encontro foi bom demais. A gente teve uma conexão surreal, e foi tudo tão leve e natural… eu nem sei explicar o quanto era bom estar ali. Era uma sensação de paz, e, sinceramente, eu não queria ir embora.
+
+Tudo foi se encaixando de um jeito tão natural que eu nem imaginava que seria assim. Nossa relação é boa, e eu tô muito feliz por ter você. Por você ser minha companheira e por a gente estar escrevendo a nossa história.
+
+Isso aqui é só o começo, mas eu daria tudo de mim pra que a gente dê certo. Eu não tenho dúvidas de que quem eu quero pra minha vida é você. E eu acredito muito que você vai ser minha esposa.
+
+Eu nunca tive vontade de ter filhos… mas com você eu quero. Eu quero que você seja a mãe deles. Quero que, lá na frente, a gente tenha a nossa família e fique bem, do nosso jeito.
+
+Você me ganha em tudo: no seu jeito, no seu corpo, no seu rosto, na sua beleza… e a sua beleza, o que falar? É surreal. Loira do olho azul… sempre foi um sonho, e hoje eu tenho você.
+
+E tem uma coisa que me deixa ainda mais “caidinho”: essa sua cintura… que cintura, minha vida. Eu não vejo a hora de te ver.
+
+Eu tô escrevendo isso porque é exatamente o que eu tô sentindo nessas férias: eu tô morrendo de saudade. Contando os dias pra te ver, pra ter sua presença comigo, poder te abraçar, ver seu jeitinho mandona e bravinha… isso me ganha demais.
+
+Eu te admiro muito. Várias vezes nessas férias você me pegou te olhando e rindo, e me perguntou por quê. E a verdade é simples: eu tava te admirando, e vendo o quanto eu sou feliz com você.
+
+Você me faz feliz. E eu não quero mais ficar longe assim de você. Eu quero estar presente na sua vida. Quero poder cuidar de você, te dar meu amor e meu carinho.
+
+Desde a primeira vez você já tinha me ganhado. Eu já queria isso. Ali eu já tinha certeza — só faltava a sua também.
+
+Eu não tenho mais palavras pra explicar você e nós… o que eu tenho é saudade acumulada pra quando a gente se ver.
+
+Mas é isso, minha vida: você é a minha certeza desde o primeiro dia. Ter você do meu lado é algo surreal. E eu sei que ainda vamos viver muitas coisas surreais juntos, porque no fundo eu vejo que a gente vai escrever uma história linda.
+
+Eu sei que vamos ser mais fortes do que qualquer coisa que vier. A gente tem potencial, e uma conexão que só cresce.
+
+Só quero que você saiba: eu te amo demais, amor da minha vida.
+E hoje, oficialmente… você é minha namorada 💙
+`.trim();
+
+    const $ = (q)=>document.querySelector(q);
+
+    const toast = $("#toast");
+    let tmr=null;
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(tmr);
+      tmr=setTimeout(()=>toast.classList.remove("show"), 2300);
+    }
+
+    function showScreen(id){
+      document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+      $(id).classList.add("active");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    // 💙 corações
+    const hearts = $("#hearts");
+    function spawnHeart(){
+      const el = document.createElement("div");
+      el.className="heart";
+      el.textContent="💙";
+      el.style.left = (Math.random()*100) + "vw";
+      el.style.setProperty("--drift", (Math.random()*200-100)+"px");
+      el.style.setProperty("--rot", (Math.random()*320-160)+"deg");
+      el.style.setProperty("--sc", (0.6+Math.random()*1.4).toFixed(2));
+      const dur = 4.2 + Math.random()*6.2;
+      el.style.animationDuration = dur+"s";
+      el.style.fontSize = (12+Math.random()*28)+"px";
+      el.style.opacity = (0.5+Math.random()*0.5).toFixed(2);
+      hearts.appendChild(el);
+      setTimeout(()=>el.remove(), dur*1000+200);
+    }
+    setInterval(()=>{ for(let i=0;i<5;i++) spawnHeart(); }, 380);
+
+    // Música
+    const audio = $("#audio");
+    const btnPlay = $("#btnPlay");
+    const btnGo = $("#btnGo");
+    const musicStatus = $("#musicStatus");
+    const bar = $("#bar");
+    let unlocked=false;
+
+    async function playMusic(){
+      try{
+        await audio.play();
+        unlocked=true;
+        musicStatus.textContent="música: tocando 🎵";
+        bar.style.width="100%";
+        btnGo.disabled=false;
+        showToast("Agora sim… clima perfeito 💙");
+      }catch(e){
+        showToast("Não tocou. Confere se 'musica.mp3' está na mesma pasta do index.html.");
+      }
+    }
+    btnPlay.addEventListener("click", playMusic);
+    btnGo.addEventListener("click", ()=>{
+      if(!unlocked) return showToast("Toca a música primeiro 💙");
+      showScreen("#s1");
+    });
+
+    // Slideshow
+    const vp = $("#vp");
+    const capTitle = $("#capTitle");
+    const capText = $("#capText");
+    const count = $("#count");
+    const prev = $("#prev");
+    const next = $("#next");
+    const toLove = $("#toLove");
+
+    // ✅ começa travado e só libera com a regra nova
+    toLove.disabled = true;
+
+    let idx=0, currentEl=null;
+
+    function setCaption(){
+      capTitle.textContent = PHOTOS[idx].title;
+      capText.textContent  = PHOTOS[idx].text;
+      count.textContent = `${idx+1} / ${PHOTOS.length}`;
+      prev.disabled = idx===0;
+
+      // botão Next muda texto
+      next.textContent = (idx===PHOTOS.length-1) ? "Última →" : "Próxima →";
+    }
+
+    function makeSlide(i){
+      const el=document.createElement("div");
+      el.className="slideImg";
+      el.style.backgroundImage = `url('${PHOTOS[i].src}')`;
+      return el;
+    }
+
+    function goTo(n, dir){
+      if(n<0 || n>=PHOTOS.length || n===idx) return;
+
+      const out=currentEl;
+      const inc=makeSlide(n);
+
+      inc.classList.add(dir==="next" ? "enterR" : "enterL");
+      vp.appendChild(inc);
+
+      inc.getBoundingClientRect();
+      inc.classList.add("in");
+
+      if(out){
+        out.classList.add(dir==="next" ? "outL" : "outR");
+        setTimeout(()=>out.remove(), 780);
+      }
+
+      currentEl=inc;
+      idx=n;
+      setCaption();
+    }
+
+    currentEl=makeSlide(0);
+    vp.appendChild(currentEl);
+    setCaption();
+
+    prev.addEventListener("click", ()=>{
+      goTo(idx-1,"prev");
+    });
+
+    // ✅ Regra nova:
+    // - Se estiver na última foto, clicar no botão "Última →" não avança (óbvio),
+    //   mas libera o botão "Continuar ➜".
+    next.addEventListener("click", ()=>{
+      const last = (idx === PHOTOS.length - 1);
+
+      if(last){
+        toLove.disabled = false;
+        showToast("Agora sim… pode continuar 💙");
+        return;
+      }
+
+      goTo(idx+1,"next");
+    });
+
+    toLove.addEventListener("click", ()=>showScreen("#s2"));
+
+    // Swipe
+    let startX=null;
+    vp.addEventListener("pointerdown", (e)=>{ startX=e.clientX; vp.setPointerCapture(e.pointerId); });
+    vp.addEventListener("pointerup", (e)=>{
+      if(startX===null) return;
+      const dx=e.clientX-startX;
+      startX=null;
+      if(Math.abs(dx)<45) return;
+
+      // swipe pra esquerda = next
+      if(dx<0){
+        if(idx === PHOTOS.length - 1){
+          // se já estiver na última, não libera no swipe (apenas no clique do botão, como você pediu)
+          showToast("Clica no botão “Última →” 💙");
+          return;
+        }
+        goTo(idx+1,"next");
+      }else{
+        goTo(idx-1,"prev");
+      }
+    });
+
+    // Pergunta do amor
+    const arena=$("#arena");
+    const yes=$("#yes");
+    const no=$("#no");
+    const yc=$("#yc");
+    const toLetter=$("#toLetter");
+
+    let yesCount=0;
+    let noClicked=false;
+
+    function moveYes(){
+      const pad=16;
+      const r=arena.getBoundingClientRect();
+      const b=yes.getBoundingClientRect();
+      const maxX=r.width - b.width - pad;
+      const maxY=r.height - b.height - pad;
+      const x=pad + Math.random()*Math.max(0,maxX-pad);
+      const y=pad + Math.random()*Math.max(0,maxY-pad);
+      yes.style.left=x+"px";
+      yes.style.top=y+"px";
+    }
+
+    yes.addEventListener("click", ()=>{
+      yesCount++;
+      yc.textContent=yesCount;
+
+      if(yesCount<5){
+        showToast("Aí sim… 😌💙");
+        moveYes();
+      }else{
+        toLetter.disabled=false;
+        yes.disabled=true;
+        yes.style.opacity=.75;
+        showToast("Pronto… agora vem o textão 💙");
+      }
+    });
+
+    no.addEventListener("click", ()=>{
+      if(noClicked) return;
+      noClicked=true;
+      showToast("não me decepcione vida… 😔💙");
+      no.disabled=true;
+      no.style.opacity=.35;
+    });
+
+    toLetter.addEventListener("click", ()=>{
+      $("#letter").textContent = TEXTAO;
+      showScreen("#s3");
+    });
+
+    // Final
+    const vid = $("#vid");
+    $("#toFinal").addEventListener("click", ()=>{
+      showScreen("#s4");
+      showToast("Esse é um dos meus momentos favoritos… 💙");
+    });
+
+    $("#restart").addEventListener("click", ()=>{
+      yesCount=0; yc.textContent="0";
+      yes.disabled=false; yes.style.opacity=1;
+      yes.style.left="16px"; yes.style.top="16px";
+      noClicked=false; no.disabled=false; no.style.opacity=1;
+
+      // ✅ reseta slideshow e trava o "Continuar" de novo
+      toLove.disabled = true;
+      idx = 0;
+      if(currentEl) currentEl.remove();
+      currentEl = makeSlide(0);
+      vp.appendChild(currentEl);
+      setCaption();
+
+      showScreen("#s0");
+      showToast("De novo… 💙");
+      try{ vid.pause(); vid.currentTime=0; }catch(e){}
+    });
+
+    $("#endLove").addEventListener("click", ()=>{
+      showToast("Eu te amo, minha vida 💙");
+    });
+  </script>
+</body>
+</html>
